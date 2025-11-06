@@ -51,15 +51,29 @@ class ValidarDados {
         return true;
     }
 
-    public static function validarTelefone($telefone) {
-        if (empty($telefone)) {
-            $_SESSION['erro'] = "Telefone não pode ser vazio!";
-            header("Location: /erro");
-            exit();
-        }
-
-        return true;
+public static function validarTelefone($telefone) {
+    if (empty($telefone)) {
+        $_SESSION['erro'] = "Telefone não pode ser vazio!";
+        header("Location: /erro");
+        exit();
     }
+    
+    $telefoneLimpo = preg_replace('/\D/', '', $telefone);
+    
+    if (strlen($telefoneLimpo) < 10) {
+        $_SESSION['erro'] = "Telefone inválido! Deve conter pelo menos 10 dígitos (com DDD).";
+        header("Location: /erro");
+        exit();
+    }
+    
+    if (strlen($telefoneLimpo) > 11) {
+        $_SESSION['erro'] = "Telefone inválido! Número muito longo.";
+        header("Location: /erro");
+        exit();
+    }
+    
+    return true;
+}
 
     public static function validarNome($nome) {
         if (empty($nome)) {
