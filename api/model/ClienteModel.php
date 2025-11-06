@@ -44,12 +44,12 @@ class ClienteModel implements UserInterface {
         ValidarDados::validarDataNascimento($userData['data_nascimento'] ?? '');
 
 
-        $stmt = $this->pdo->prepare("INSERT INTO usuarios (nome, email, senha, cpf) VALUES (?, ?, ?, ?)");
+        $stmt = $this->pdo->prepare("INSERT INTO usuarios (nome, email, senha, cpf, telefone, endereco, data_nascimento) VALUES (?, ?, ?, ?, ?, ?, ?)");
         
         $userData['senha'] = password_hash($userData['senha'], PASSWORD_DEFAULT);
         
-        if (!$stmt->execute([$userData['nome'], $userData['email'], $userData['senha'], $userData['cpf']])) {
-            $_SEESSION['erro'] = "Erro ao cadastrar usuário: " . implode(", ", $stmt->errorInfo());
+        if (!$stmt->execute([$userData['nome'], $userData['email'], $userData['senha'], $userData['cpf'], $userData['telefone'], $userData['endereco'], $userData['data_nascimento']])) {
+            $_SESSION['erro'] = "Erro ao cadastrar usuário: " . implode(", ", $stmt->errorInfo());
             header("Location: /erro");
             exit;
         }
